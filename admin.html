@@ -70,6 +70,17 @@
       background-color: var(--orange-hover);
     }
 
+    .btn-accept {
+      background-color: #16A34A;
+      color: #FFFFFF;
+      padding: 7px 14px;
+      font-size: 10px;
+    }
+
+    .btn-accept:hover {
+      background-color: #22C55E;
+    }
+
     .btn-outline {
       background-color: rgba(255, 255, 255, 0.05);
       color: #FFFFFF;
@@ -98,7 +109,7 @@
       background-color: rgba(220, 38, 38, 0.18);
       color: #FCA5A5;
       border: 1px solid rgba(220, 38, 38, 0.4);
-      padding: 6px 12px;
+      padding: 7px 13px;
       font-size: 10px;
     }
 
@@ -238,6 +249,154 @@
       text-transform: uppercase;
       line-height: 1;
       color: #FFFFFF;
+    }
+
+    /* APPROVAL PANEL TOOLBAR & FILTER TABS */
+    .approval-toolbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin-bottom: 22px;
+      background-color: #161616;
+      padding: 14px 16px;
+      border: 1px solid var(--border);
+    }
+
+    .filter-tabs {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .tab-btn {
+      background-color: transparent;
+      border: 1px solid var(--border);
+      color: var(--text-muted);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 8px 14px;
+      cursor: pointer;
+      text-transform: uppercase;
+      transition: all 0.2s;
+    }
+
+    .tab-btn:hover {
+      border-color: var(--orange);
+      color: #FFFFFF;
+    }
+
+    .tab-btn.active {
+      background-color: var(--orange);
+      border-color: var(--orange);
+      color: #000000;
+    }
+
+    .search-box {
+      width: 260px;
+      max-width: 100%;
+    }
+
+    .search-box input {
+      margin-bottom: 0;
+      padding: 8px 12px;
+      font-size: 12px;
+    }
+
+    /* REGISTRATIONS SECTION */
+    .reg-subgrid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+    }
+
+    .reg-col-title {
+      font-family: var(--font-display);
+      font-size: 28px;
+      text-transform: uppercase;
+      margin-bottom: 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid var(--border);
+      padding-bottom: 8px;
+    }
+
+    .reg-card {
+      background-color: #161616;
+      border: 1px solid var(--border);
+      padding: 16px;
+      margin-bottom: 14px;
+      transition: border-color 0.2s;
+    }
+
+    .reg-card.is-hold {
+      border-left: 3px solid #FBBF24;
+    }
+
+    .reg-card.is-accepted {
+      border-left: 3px solid #22C55E;
+    }
+
+    .reg-card-top {
+      display: flex;
+      gap: 14px;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .reg-avatar {
+      width: 64px;
+      height: 64px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background-color: #0D0D0D;
+      flex-shrink: 0;
+    }
+
+    .status-badge {
+      display: inline-block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      padding: 3px 8px;
+      text-transform: uppercase;
+    }
+
+    .status-hold {
+      background-color: rgba(245, 158, 11, 0.18);
+      color: #FBBF24;
+      border: 1px solid rgba(245, 158, 11, 0.45);
+    }
+
+    .status-accepted {
+      background-color: rgba(34, 197, 94, 0.18);
+      color: #4ADE80;
+      border: 1px solid rgba(34, 197, 94, 0.45);
+    }
+
+    .reg-details {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      color: var(--text-muted);
+      line-height: 1.7;
+      border-top: 1px solid var(--border);
+      padding-top: 10px;
+      margin-bottom: 12px;
+    }
+
+    .reg-details strong {
+      color: #E5E5E5;
+    }
+
+    .reg-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
     }
 
     /* Hero Uploader Layout */
@@ -418,7 +577,7 @@
     }
 
     @media (max-width: 960px) {
-      .hero-admin-grid { grid-template-columns: 1fr; }
+      .reg-subgrid, .hero-admin-grid { grid-template-columns: 1fr; }
       .ops-admin-grid { grid-template-columns: repeat(2, 1fr); }
       .gallery-form { grid-template-columns: 1fr; }
       .gallery-admin-grid { grid-template-columns: repeat(2, 1fr); }
@@ -439,7 +598,7 @@
         <span class="logo-sub">ADMIN</span>
       </div>
       <h1 style="font-family:var(--font-display); font-size:38px; text-transform:uppercase; margin-bottom:6px;">RESTRICTED ACCESS</h1>
-      <p style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); margin-bottom:24px;">ENTER ADMIN PASSWORD TO MANAGE MEDIA</p>
+      <p style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); margin-bottom:24px;">ENTER ADMIN PASSWORD TO APPROVE REGISTRATIONS & MANAGE MEDIA</p>
 
       <form id="login-form">
         <input type="password" id="admin-password" placeholder="Enter password..." required autofocus />
@@ -460,12 +619,12 @@
         <div style="display:flex; align-items:center; gap:14px;">
           <div class="logo-box" style="margin-bottom:0;">
             <span class="logo-main">LA PRESS</span>
-            <span class="logo-sub">MEDIA MANAGER</span>
+            <span class="logo-sub">APPROVAL & MEDIA ADMIN</span>
           </div>
         </div>
 
         <div style="display:flex; align-items:center; gap:12px;">
-          <button onclick="resetAllDefaults()" class="btn btn-outline">RESET DEFAULTS</button>
+          <button onclick="resetAllDefaults()" class="btn btn-outline">RESET MEDIA DEFAULTS</button>
           <a href="index.html" target="_blank" class="btn btn-primary">VIEW LIVE INDEX ↗</a>
           <button onclick="logout()" class="btn btn-outline">LOCK</button>
         </div>
@@ -473,6 +632,49 @@
     </header>
 
     <main class="container">
+
+      <!-- 0. TEAM & PLAYER APPROVAL PANEL -->
+      <section class="section-block" style="border-color: rgba(255, 107, 0, 0.45);">
+        <div class="block-header">
+          <div>
+            <div class="block-tag">00 // APPROVAL QUEUE</div>
+            <h2 class="block-title">TEAM & PLAYER APPROVAL PANEL</h2>
+          </div>
+          <span id="pending-summary" style="font-family:var(--font-mono); font-size:11px; color:#FBBF24; font-weight:700;">0 ON HOLD</span>
+        </div>
+
+        <!-- Filter & Search Toolbar -->
+        <div class="approval-toolbar">
+          <div class="filter-tabs">
+            <button type="button" class="tab-btn active" id="tab-ALL" onclick="setRegFilter('ALL')">ALL SUBMISSIONS</button>
+            <button type="button" class="tab-btn" id="tab-ON_HOLD" onclick="setRegFilter('ON_HOLD')">ON HOLD (PENDING)</button>
+            <button type="button" class="tab-btn" id="tab-ACCEPTED" onclick="setRegFilter('ACCEPTED')">APPROVED</button>
+          </div>
+          <div class="search-box">
+            <input type="text" id="reg-search" placeholder="Search team, player, callsign..." oninput="renderAdminData()" />
+          </div>
+        </div>
+
+        <div class="reg-subgrid">
+          <!-- Teams Approval Column -->
+          <div>
+            <div class="reg-col-title">
+              <span>REGISTERED TEAMS</span>
+              <span id="team-count-label" class="block-tag">0 TOTAL</span>
+            </div>
+            <div id="admin-teams-list"></div>
+          </div>
+
+          <!-- Players Approval Column -->
+          <div>
+            <div class="reg-col-title">
+              <span>REGISTERED PLAYERS</span>
+              <span id="player-count-label" class="block-tag">0 TOTAL</span>
+            </div>
+            <div id="admin-players-list"></div>
+          </div>
+        </div>
+      </section>
 
       <!-- 1. HERO BACKGROUND PHOTO -->
       <section class="section-block">
@@ -575,7 +777,6 @@
           <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">EDIT CATEGORY & TITLE TEXT DIRECTLY ON ANY CARD</span>
         </div>
 
-        <!-- Add New Gallery Photo Form -->
         <form id="gallery-add-form" class="gallery-form">
           <div>
             <input type="text" id="gal-title" placeholder="Headline Text (e.g. WEEKEND CQB SCRIMMAGE)" required />
@@ -598,7 +799,6 @@
           <button type="submit" class="btn btn-primary" style="height:43px;">+ ADD TO GALLERY</button>
         </form>
 
-        <!-- Existing Gallery Items -->
         <div id="admin-gallery-list" class="gallery-admin-grid"></div>
       </section>
 
@@ -630,6 +830,7 @@
     ];
 
     let editingIndex = null;
+    let currentRegFilter = 'ALL';
 
     // 1. AUTHENTICATION
     const loginForm = document.getElementById('login-form');
@@ -685,7 +886,7 @@
         localStorage.setItem('lapress_site_data', JSON.stringify(data));
         showToast(toastMsg);
       } catch (err) {
-        alert("Storage limit reached! Please delete a few older gallery photos before adding more.");
+        alert("Storage limit reached! Please delete a few older gallery photos or registrations before adding more.");
       }
     }
 
@@ -696,7 +897,58 @@
       setTimeout(() => toast.classList.remove('show'), 2600);
     }
 
-    // 3. IMAGE COMPRESSION
+    function escapeAttr(str) {
+      return String(str || '')
+        .replace(/&/g, '&amp;')
+        .replace(/"/g, '&quot;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;');
+    }
+
+    // 3. FILTER & APPROVAL PANEL ACTIONS
+    function setRegFilter(filter) {
+      currentRegFilter = filter;
+      ['ALL', 'ON_HOLD', 'ACCEPTED'].forEach(key => {
+        const btn = document.getElementById(`tab-${key}`);
+        if (btn) btn.classList.toggle('active', key === filter);
+      });
+      renderAdminData();
+    }
+
+    function setRegistrationStatus(type, index, newStatus) {
+      const data = getSiteData();
+      const list = type === 'team' ? (data.teams || []) : (data.players || []);
+      if (!list[index]) return;
+
+      list[index].status = newStatus;
+      if (type === 'team') {
+        data.teams = list;
+      } else {
+        data.players = list;
+      }
+
+      const label = newStatus === 'ACCEPTED' ? "APPROVED & ACTIVATED" : "PLACED ON HOLD";
+      saveSiteData(data, `${type.toUpperCase()} ${label}`);
+      renderAdminData();
+    }
+
+    function deleteRegistration(type, index) {
+      if (!confirm(`Reject and permanently delete this ${type} registration?`)) return;
+      const data = getSiteData();
+      const list = type === 'team' ? (data.teams || []) : (data.players || []);
+      list.splice(index, 1);
+
+      if (type === 'team') {
+        data.teams = list;
+      } else {
+        data.players = list;
+      }
+
+      saveSiteData(data, `${type.toUpperCase()} REMOVED`);
+      renderAdminData();
+    }
+
+    // 4. IMAGE COMPRESSION
     function compressImage(file, maxWidth, quality = 0.82) {
       return new Promise((resolve, reject) => {
         const reader = new FileReader();
@@ -726,7 +978,7 @@
       });
     }
 
-    // 4. SINGLE PHOTO UPLOADS (Hero + What We Do Cards)
+    // 5. SINGLE PHOTO UPLOADS (Hero + What We Do Cards)
     async function handleSingleUpload(event, targetKey) {
       const file = event.target.files[0];
       if (!file) return;
@@ -746,7 +998,7 @@
       renderAdminData();
     }
 
-    // 5. GALLERY ADD, EDIT TEXT & DELETE
+    // 6. GALLERY ADD, EDIT TEXT & DELETE
     function updateFileLabel(input) {
       const label = document.getElementById('gal-file-label');
       if (input.files && input.files[0]) {
@@ -826,25 +1078,131 @@
     }
 
     function resetAllDefaults() {
-      if (confirm("Reset all photos and gallery texts back to the original defaults?")) {
-        localStorage.removeItem('lapress_site_data');
+      if (confirm("Reset all photos and gallery texts back to the original defaults? (Team & player registrations will be kept)")) {
+        const current = getSiteData();
+        const preserved = {
+          teams: current.teams || [],
+          players: current.players || []
+        };
+        localStorage.setItem('lapress_site_data', JSON.stringify(preserved));
         editingIndex = null;
         location.reload();
       }
     }
 
-    function escapeAttr(str) {
-      return String(str || '')
-        .replace(/&/g, '&amp;')
-        .replace(/"/g, '&quot;')
-        .replace(/</g, '&lt;')
-        .replace(/>/g, '&gt;');
-    }
-
-    // 6. RENDER CURRENT STATE IN ADMIN
+    // 7. RENDER CURRENT STATE IN ADMIN
     function renderAdminData() {
       const data = getSiteData();
+      const teams = Array.isArray(data.teams) ? data.teams : [];
+      const players = Array.isArray(data.players) ? data.players : [];
+      const searchTerm = (document.getElementById('reg-search')?.value || '').trim().toLowerCase();
 
+      const holdTeams = teams.filter(t => t.status === 'ON_HOLD').length;
+      const holdPlayers = players.filter(p => p.status === 'ON_HOLD').length;
+      const totalHold = holdTeams + holdPlayers;
+
+      document.getElementById('pending-summary').textContent = `${totalHold} ON HOLD (${holdTeams} TEAMS, ${holdPlayers} PLAYERS)`;
+      document.getElementById('team-count-label').textContent = `${teams.length} TOTAL • ${teams.length - holdTeams} APPROVED`;
+      document.getElementById('player-count-label').textContent = `${players.length} TOTAL • ${players.length - holdPlayers} APPROVED`;
+
+      // Filter Teams while preserving original array index
+      const filteredTeams = teams
+        .map((team, idx) => ({ team, idx }))
+        .filter(({ team }) => {
+          const matchesStatus = currentRegFilter === 'ALL' || team.status === currentRegFilter;
+          const matchesSearch = !searchTerm ||
+            (team.name || '').toLowerCase().includes(searchTerm) ||
+            (team.leaderName || '').toLowerCase().includes(searchTerm) ||
+            (team.asstLeaderName || '').toLowerCase().includes(searchTerm);
+          return matchesStatus && matchesSearch;
+        });
+
+      const teamsContainer = document.getElementById('admin-teams-list');
+      if (filteredTeams.length === 0) {
+        teamsContainer.innerHTML = `<p style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted); padding:16px; border:1px dashed var(--border);">NO MATCHING TEAM REGISTRATIONS.</p>`;
+      } else {
+        teamsContainer.innerHTML = filteredTeams.map(({ team, idx }) => {
+          const isAccepted = team.status === 'ACCEPTED';
+          return `
+            <div class="reg-card ${isAccepted ? 'is-accepted' : 'is-hold'}">
+              <div class="reg-card-top">
+                <img src="${team.logo}" alt="${escapeAttr(team.name)}" class="reg-avatar">
+                <div style="flex:1;">
+                  <span class="status-badge ${isAccepted ? 'status-accepted' : 'status-hold'}">
+                    ${isAccepted ? '✓ APPROVED' : '⏳ ON HOLD'}
+                  </span>
+                  <div style="font-family:var(--font-display); font-size:28px; line-height:1.1; margin-top:4px;">${escapeAttr(team.name)}</div>
+                </div>
+              </div>
+              <div class="reg-details">
+                <div><strong>TEAM LEADER:</strong> ${escapeAttr(team.leaderName)} • ${escapeAttr(team.leaderPhone)}</div>
+                <div><strong>ASST. LEADER:</strong> ${escapeAttr(team.asstLeaderName)} • ${escapeAttr(team.asstLeaderPhone)}</div>
+                <div style="color:#737373; font-size:10px; margin-top:4px;">SUBMITTED: ${escapeAttr(team.createdAt)}</div>
+              </div>
+              <div class="reg-actions">
+                ${!isAccepted
+                  ? `<button type="button" onclick="setRegistrationStatus('team', ${idx}, 'ACCEPTED')" class="btn btn-accept">✓ APPROVE TEAM</button>`
+                  : `<button type="button" onclick="setRegistrationStatus('team', ${idx}, 'ON_HOLD')" class="btn btn-outline" style="padding:6px 11px; font-size:10px;">PUT ON HOLD</button>`
+                }
+                <button type="button" onclick="deleteRegistration('team', ${idx})" class="btn btn-danger">REJECT / DELETE</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Filter Players while preserving original array index
+      const filteredPlayers = players
+        .map((player, idx) => ({ player, idx }))
+        .filter(({ player }) => {
+          const matchesStatus = currentRegFilter === 'ALL' || player.status === currentRegFilter;
+          const matchesSearch = !searchTerm ||
+            (player.name || '').toLowerCase().includes(searchTerm) ||
+            (player.callsign || '').toLowerCase().includes(searchTerm) ||
+            (player.team || '').toLowerCase().includes(searchTerm);
+          return matchesStatus && matchesSearch;
+        });
+
+      const playersContainer = document.getElementById('admin-players-list');
+      if (filteredPlayers.length === 0) {
+        playersContainer.innerHTML = `<p style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted); padding:16px; border:1px dashed var(--border);">NO MATCHING PLAYER REGISTRATIONS.</p>`;
+      } else {
+        playersContainer.innerHTML = filteredPlayers.map(({ player, idx }) => {
+          const isAccepted = player.status === 'ACCEPTED';
+          const isLoneWolf = (player.team || '').toLowerCase().includes('lone wolf');
+          return `
+            <div class="reg-card ${isAccepted ? 'is-accepted' : 'is-hold'}">
+              <div class="reg-card-top">
+                <img src="${player.photo}" alt="${escapeAttr(player.name)}" class="reg-avatar">
+                <div style="flex:1;">
+                  <span class="status-badge ${isAccepted ? 'status-accepted' : 'status-hold'}">
+                    ${isAccepted ? '✓ APPROVED' : '⏳ ON HOLD'}
+                  </span>
+                  <div style="font-family:var(--font-display); font-size:28px; line-height:1.1; margin-top:4px;">
+                    ${escapeAttr(player.name)}
+                    ${player.callsign ? `<span style="color:var(--orange); font-size:22px;"> "${escapeAttr(player.callsign)}"</span>` : ''}
+                  </div>
+                </div>
+              </div>
+              <div class="reg-details">
+                <div><strong>CALL SIGN:</strong> ${escapeAttr(player.callsign || 'N/A')}</div>
+                <div><strong>TEAM:</strong> <span style="color:${isLoneWolf ? '#FBBF24' : '#FFFFFF'};">${escapeAttr(player.team)}</span></div>
+                <div><strong>CONTACT:</strong> ${escapeAttr(player.phone)}</div>
+                <div style="color:#737373; font-size:10px; margin-top:4px;">SUBMITTED: ${escapeAttr(player.createdAt)}</div>
+              </div>
+              <div class="reg-actions">
+                ${!isAccepted
+                  ? `<button type="button" onclick="setRegistrationStatus('player', ${idx}, 'ACCEPTED')" class="btn btn-accept">✓ APPROVE PLAYER</button>`
+                  : `<button type="button" onclick="setRegistrationStatus('player', ${idx}, 'ON_HOLD')" class="btn btn-outline" style="padding:6px 11px; font-size:10px;">PUT ON HOLD</button>`
+                }
+                <button type="button" onclick="deleteRegistration('player', ${idx})" class="btn btn-danger">REJECT / DELETE</button>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
+      // Hero & Cards Previews
       if (data.heroImage) {
         document.getElementById('admin-hero-preview').src = data.heroImage;
       }
@@ -856,6 +1214,7 @@
         if (data.sections.community) document.getElementById('admin-prev-community').src = data.sections.community;
       }
 
+      // Gallery Cards
       const photos = getGalleryArray(data);
       const listContainer = document.getElementById('admin-gallery-list');
 
