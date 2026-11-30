@@ -624,7 +624,6 @@
         </div>
 
         <div style="display:flex; align-items:center; gap:12px;">
-          <button onclick="resetAllDefaults()" class="btn btn-outline">RESET MEDIA DEFAULTS</button>
           <a href="index.html" target="_blank" class="btn btn-primary">VIEW LIVE INDEX ↗</a>
           <button onclick="logout()" class="btn btn-outline">LOCK</button>
         </div>
@@ -1075,19 +1074,6 @@
       if (editingIndex === index) editingIndex = null;
       saveSiteData(data);
       renderAdminData();
-    }
-
-    function resetAllDefaults() {
-      if (confirm("Reset all photos and gallery texts back to the original defaults? (Team & player registrations will be kept)")) {
-        const current = getSiteData();
-        const preserved = {
-          teams: current.teams || [],
-          players: current.players || []
-        };
-        localStorage.setItem('lapress_site_data', JSON.stringify(preserved));
-        editingIndex = null;
-        location.reload();
-      }
     }
 
     // 7. RENDER CURRENT STATE IN ADMIN
