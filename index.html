@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>LA PRESS SPEEDSOFT | UAE's 1st Speedsoft Fil-Community</title>
+  
+  <!-- Google Fonts: Teko (Condensed Display), Space Grotesk (Body), JetBrains Mono (Tactical Labels) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            brand: {
+              orange: '#FF6B00',
+              orangeHover: '#FF8524',
+              dark: '#0A0A0A',
+              panel: '#121212',
+              border: '#222222'
+            }
+          },
+          fontFamily: {
+            display: ['Teko', 'sans-serif'],
+            sans: ['Space Grotesk', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          }
+        }
+      }
+    }
+  </script>
+
+  <style>
+    /* Tactical Grid Background */
+    body {
+      background-color: #090909;
+      color: #F5F5F5;
+      background-image: 
+        linear-gradient(to right, rgba(255, 255, 255, 0.04) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(255, 255, 255, 0.04) 1px, transparent 1px);
+      background-size: 64px 64px;
+      overflow-x: hidden;
+    }
+
+    /* Chamfered / Angled Tactical Button Cut */
+    .btn-chamfer {
+      clip-path: polygon(0 0, calc(100% - 10px) 0, 100% 10px, 100% 100%, 0 100%);
+    }
+
+    .btn-chamfer-sm {
+      clip-path: polygon(0 0, calc(100% - 7px) 0, 100% 7px, 100% 100%, 0 100%);
+    }
+
+    /* Infinite Seamless Marquee Animation */
+    @keyframes marqueeScroll {
+      0% {
+        transform: translateX(0%);
+      }
+      100% {
+        transform: translateX(-50%);
+      }
+    }
+
+    .animate-marquee {
+      display: flex;
+      width: max-content;
+      animation: marqueeScroll 24s linear infinite;
+    }
+
+    .marquee-wrapper:hover .animate-marquee {
+      animation-play-state: paused;
+    }
+
+    /* Hero Gradient Vignette */
+    .hero-overlay {
+      background: linear-gradient(
+        90deg,
+        rgba(9, 9, 9, 0.96) 0%,
+        rgba(9, 9, 9, 0.82) 38%,
+        rgba(9, 9, 9, 0.35) 70%,
+        rgba(9, 9, 9, 0.65) 100%
+      ),
+      linear-gradient(
+        180deg,
+        rgba(9, 9, 9, 0.65) 0%,
+        rgba(9, 9, 9, 0.1) 50%,
+        rgba(9, 9, 9, 0.95) 100%
+      );
+    }
+  </style>
+</head>
+<body class="font-sans antialiased selection:bg-brand-orange selection:text-black">
+
+  <!-- TOP NAVIGATION BAR -->
+  <header class="sticky top-0 z-50 bg-[#0A0A0A]/90 backdrop-blur-md border-b border-white/10">
+    <div class="max-w-7xl mx-auto px-6 h-16 flex items-center justify-between">
+      
+      <!-- Logo Box -->
+      <a href="index.html" class="flex items-center gap-1.5 border border-white/40 px-2.5 py-1 hover:border-brand-orange transition-colors">
+        <span class="font-display text-2xl tracking-wider leading-none text-white pt-0.5">LA PRESS</span>
+        <span class="font-display text-xs tracking-widest uppercase text-brand-orange leading-none pt-1">SPEEDSOFT</span>
+      </a>
+
+      <!-- Nav Links -->
+      <nav class="hidden md:flex items-center gap-8 font-mono text-[11px] tracking-[0.2em] uppercase text-neutral-300">
+        <a href="#what-we-do" class="hover:text-brand-orange transition-colors">WHAT WE DO</a>
+        <a href="#community" class="hover:text-brand-orange transition-colors">COMMUNITY</a>
+        <a href="#gallery" class="hover:text-brand-orange transition-colors">GALLERY</a>
+      </nav>
+
+      <!-- Top Right CTA -->
+      <div class="flex items-center gap-3">
+        <a href="#join" class="btn-chamfer-sm bg-brand-orange hover:bg-brand-orangeHover text-black font-mono font-bold text-[11px] tracking-[0.15em] uppercase px-4 py-2 transition-all">
+          JOIN US
+        </a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO SECTION -->
+  <section class="relative min-h-[78vh] flex items-center overflow-hidden">
+    <!-- Dynamic Hero Background Image (Controlled via Admin later) -->
+    <div class="absolute inset-0 z-0">
+      <img 
+        id="hero-bg-image"
+        src="https://images.unsplash.com/photo-1595590424283-b8f17842773f?auto=format&fit=crop&w=1920&q=80" 
+        alt="LA Press Speedsoft Action" 
+        class="w-full h-full object-cover object-center scale-105 filter contrast-110 brightness-90"
+      />
+      <div class="hero-overlay absolute inset-0"></div>
+    </div>
+
+    <!-- Hero Foreground Content -->
+    <div class="relative z-10 max-w-7xl mx-auto px-6 w-full py-20">
+      <div class="max-w-2xl">
+        
+        <!-- Est. Badge -->
+        <div class="inline-flex items-center gap-2 border border-brand-orange/40 bg-black/60 backdrop-blur-sm px-3 py-1 mb-6">
+          <span class="w-1.5 h-1.5 rounded-full bg-brand-orange animate-pulse"></span>
+          <span class="font-mono text-[10px] tracking-[0.22em] text-brand-orange uppercase">
+            EST. 2026 • UNITED ARAB EMIRATES
+          </span>
+        </div>
+
+        <!-- Welcome Sub-label -->
+        <p class="font-mono text-xs tracking-[0.28em] text-neutral-300 uppercase mb-1">
+          WELCOME TO
+        </p>
+
+        <!-- Main Title -->
+        <h1 class="font-display font-bold uppercase leading-[0.86] tracking-tight text-7xl sm:text-8xl md:text-[7.2rem] mb-6">
+          <span class="block text-white">LA PRESS</span>
+          <span class="block text-brand-orange">SPEEDSOFT</span>
+        </h1>
+
+        <!-- Subtitle -->
+        <p class="text-neutral-300 text-sm sm:text-base max-w-md leading-relaxed mb-8 font-normal">
+          UAE's 1st Speedsoft Fil-Community. Growing and promoting Speedsoft in the UAE.
+        </p>
+
+        <!-- Action Buttons -->
+        <div class="flex flex-wrap items-center gap-4">
+          <a href="#join" class="btn-chamfer bg-brand-orange hover:bg-brand-orangeHover text-black font-mono font-bold text-xs tracking-[0.16em] uppercase px-6 py-3.5 inline-flex items-center gap-2 transition-all">
+            <span>JOIN THE SQUAD</span>
+            <span>→</span>
+          </a>
+          <a href="#what-we-do" class="btn-chamfer border border-white/25 hover:border-brand-orange bg-black/50 backdrop-blur-sm text-white hover:text-brand-orange font-mono font-bold text-xs tracking-[0.16em] uppercase px-6 py-3.5 transition-all">
+            WHAT WE DO
+          </a>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- SLIDING ORANGE MARQUEE RIBBON -->
+  <div class="marquee-wrapper bg-brand-orange text-black border-y border-black/20 py-2.5 overflow-hidden select-none relative z-20">
+    <div class="animate-marquee font-mono font-bold text-xs tracking-[0.2em] uppercase">
+      <!-- Track 1 -->
+      <div class="flex items-center shrink-0">
+        <span class="mx-6">✦</span><span>TRAINING</span>
+        <span class="mx-6">✦</span><span>GROWING SPEEDSOFT IN UAE</span>
+        <span class="mx-6">✦</span><span>TOURNAMENT</span>
+        <span class="mx-6">✦</span><span>MARSHALLING</span>
+        <span class="mx-6">✦</span><span>TRAINING</span>
+        <span class="mx-6">✦</span><span>GROWING SPEEDSOFT IN UAE</span>
+        <span class="mx-6">✦</span><span>TOURNAMENT</span>
+        <span class="mx-6">✦</span><span>MARSHALLING</span>
+      </div>
+      <!-- Track 2 (Duplicate for seamless infinite loop) -->
+      <div class="flex items-center shrink-0" aria-hidden="true">
+        <span class="mx-6">✦</span><span>TRAINING</span>
+        <span class="mx-6">✦</span><span>GROWING SPEEDSOFT IN UAE</span>
+        <span class="mx-6">✦</span><span>TOURNAMENT</span>
+        <span class="mx-6">✦</span><span>MARSHALLING</span>
+        <span class="mx-6">✦</span><span>TRAINING</span>
+        <span class="mx-6">✦</span><span>GROWING SPEEDSOFT IN UAE</span>
+        <span class="mx-6">✦</span><span>TOURNAMENT</span>
+        <span class="mx-6">✦</span><span>MARSHALLING</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- STATS BAR SECTION -->
+  <section class="border-b border-white/10 py-14 relative z-10">
+    <div class="max-w-5xl mx-auto px-6">
+      <div class="grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
+        
+        <div class="p-2">
+          <div class="font-display font-bold text-5xl sm:text-6xl text-brand-orange tracking-wide leading-none mb-2">100+</div>
+          <div class="font-mono text-[10px] tracking-[0.22em] text-neutral-400 uppercase">MEMBERS</div>
+        </div>
+
+        <div class="p-2">
+          <div class="font-display font-bold text-5xl sm:text-6xl text-brand-orange tracking-wide leading-none mb-2">2026</div>
+          <div class="font-mono text-[10px] tracking-[0.22em] text-neutral-400 uppercase">ESTABLISHED</div>
+        </div>
+
+        <div class="p-2">
+          <div class="font-display font-bold text-5xl sm:text-6xl text-brand-orange tracking-wide leading-none mb-2">1ST</div>
+          <div class="font-mono text-[10px] tracking-[0.22em] text-neutral-400 uppercase">SPEEDSOFT FIL-COMMUNITY IN UAE</div>
+        </div>
+
+        <div class="p-2">
+          <div class="font-display font-bold text-5xl sm:text-6xl text-brand-orange tracking-wide leading-none mb-2">ALL</div>
+          <div class="font-mono text-[10px] tracking-[0.22em] text-neutral-400 uppercase">NATIONALITIES WELCOME</div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- WHAT WE DO SECTION -->
+  <section id="what-we-do" class="py-24 max-w-7xl mx-auto px-6">
+    <div class="flex flex-col md:flex-row md:items-end justify-between mb-14 gap-4">
+      <div>
+        <p class="font-mono text-xs tracking-[0.25em] text-brand-orange uppercase mb-2">// CORE OPERATIONS</p>
+        <h2 class="font-display text-5xl sm:text-6xl uppercase tracking-tight text-white leading-none">WHAT WE DO</h2>
+      </div>
+      <p class="text-neutral-400 text-sm max-w-md">
+        Building competitive speedsoft standards across the Emirates through structured drills, sanctioned events, and community play.
+      </p>
+    </div>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6">
+      <!-- Card 1 -->
+      <div class="bg-brand-panel/90 border border-white/10 hover:border-brand-orange/60 p-6 transition-all group">
+        <div class="font-mono text-xs text-brand-orange mb-4">01 //</div>
+        <h3 class="font-display text-3xl uppercase text-white tracking-wide mb-2 group-hover:text-brand-orange transition-colors">TRAINING</h3>
+        <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+          Weekly speed-drills, snap-shooting, bunker communication, and breakout fundamentals for new and seasoned players.
+        </p>
+        <div class="h-36 overflow-hidden border border-white/10">
+          <img id="card-img-training" src="https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=800&q=80" alt="Training" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="bg-brand-panel/90 border border-white/10 hover:border-brand-orange/60 p-6 transition-all group">
+        <div class="font-mono text-xs text-brand-orange mb-4">02 //</div>
+        <h3 class="font-display text-3xl uppercase text-white tracking-wide mb-2 group-hover:text-brand-orange transition-colors">TOURNAMENT</h3>
+        <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+          Fast-paced 3v3 and 5v5 competitive formats hosted across UAE arenas with official bracket rules and timers.
+        </p>
+        <div class="h-36 overflow-hidden border border-white/10">
+          <img id="card-img-tournament" src="https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=800&q=80" alt="Tournament" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="bg-brand-panel/90 border border-white/10 hover:border-brand-orange/60 p-6 transition-all group">
+        <div class="font-mono text-xs text-brand-orange mb-4">03 //</div>
+        <h3 class="font-display text-3xl uppercase text-white tracking-wide mb-2 group-hover:text-brand-orange transition-colors">MARSHALLING</h3>
+        <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+          Certified field refereeing, chronograph checks, and fair-play enforcement to elevate match integrity in the region.
+        </p>
+        <div class="h-36 overflow-hidden border border-white/10">
+          <img id="card-img-marshalling" src="https://images.unsplash.com/photo-1509198397868-475647b2a1e5?auto=format&fit=crop&w=800&q=80" alt="Marshalling" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+      </div>
+
+      <!-- Card 4 -->
+      <div class="bg-brand-panel/90 border border-white/10 hover:border-brand-orange/60 p-6 transition-all group">
+        <div class="font-mono text-xs text-brand-orange mb-4">04 //</div>
+        <h3 class="font-display text-3xl uppercase text-white tracking-wide mb-2 group-hover:text-brand-orange transition-colors">COMMUNITY</h3>
+        <p class="text-neutral-400 text-sm leading-relaxed mb-4">
+          Born from the UAE Filipino speedsoft community and open to every nationality passionate about high-speed CQB.
+        </p>
+        <div class="h-36 overflow-hidden border border-white/10">
+          <img id="card-img-community" src="https://images.unsplash.com/photo-1526374965328-7f61d4dc18c5?auto=format&fit=crop&w=800&q=80" alt="Community" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- DYNAMIC GALLERY PREVIEW (Synced with Admin Uploader) -->
+  <section id="gallery" class="py-20 border-t border-white/10 bg-black/40">
+    <div class="max-w-7xl mx-auto px-6">
+      <div class="flex flex-col sm:flex-row sm:items-end justify-between mb-12 gap-4">
+        <div>
+          <p class="font-mono text-xs tracking-[0.25em] text-brand-orange uppercase mb-2">// FIELD MEDIA</p>
+          <h2 class="font-display text-5xl sm:text-6xl uppercase tracking-tight text-white leading-none">LATEST ACTION</h2>
+        </div>
+        <span class="font-mono text-[11px] text-neutral-400 uppercase tracking-widest">
+          SHOWING FEATURED HIGHLIGHTS
+        </span>
+      </div>
+
+      <!-- Photo Grid Container (Populated dynamically by JS / Admin uploads) -->
+      <div id="index-gallery-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <!-- Default placeholders rendered via script below -->
+      </div>
+    </div>
+  </section>
+
+  <!-- COMMUNITY & JOIN CTA BANNER -->
+  <section id="community" class="py-24 max-w-7xl mx-auto px-6">
+    <div id="join" class="relative border border-brand-orange/40 bg-brand-panel p-8 sm:p-14 overflow-hidden">
+      <div class="absolute top-0 right-0 w-64 h-64 bg-brand-orange/10 blur-3xl pointer-events-none"></div>
+      
+      <div class="relative z-10 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-8">
+        <div class="max-w-xl">
+          <span class="font-mono text-xs tracking-[0.22em] text-brand-orange uppercase block mb-2">
+            ALL NATIONALITIES WELCOME • DUBAI & UAE
+          </span>
+          <h2 class="font-display text-5xl sm:text-6xl uppercase text-white leading-[0.92] mb-4">
+            READY TO STEP ON THE FIELD?
+          </h2>
+          <p class="text-neutral-300 text-sm sm:text-base leading-relaxed">
+            Whether you are picking up your first replica or prepping for your next tournament bracket, connect with LA PRESS SPEEDSOFT for upcoming game dates and training sessions.
+          </p>
+        </div>
+
+        <div class="flex flex-wrap gap-4 shrink-0">
+          <a href="https://wa.me/" target="_blank" class="btn-chamfer bg-brand-orange hover:bg-brand-orangeHover text-black font-mono font-bold text-xs tracking-[0.16em] uppercase px-7 py-4 transition-all">
+            JOIN THE SQUAD →
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOOTER -->
+  <footer class="border-t border-white/10 bg-[#070707] py-12">
+    <div class="max-w-7xl mx-auto px-6 flex flex-col sm:flex-row items-center justify-between gap-6">
+      <div class="flex items-center gap-3">
+        <div class="border border-white/30 px-2.5 py-1">
+          <span class="font-display text-xl tracking-wider text-white">LA PRESS</span>
+          <span class="font-display text-xs tracking-widest text-brand-orange ml-1">SPEEDSOFT</span>
+        </div>
+        <span class="font-mono text-[11px] text-neutral-500 uppercase tracking-wider">
+          © 2026 UAE. ALL RIGHTS RESERVED.
+        </span>
+      </div>
+
+      <div class="flex items-center gap-6 font-mono text-[11px] tracking-[0.18em] uppercase text-neutral-400">
+        <a href="#what-we-do" class="hover:text-brand-orange transition-colors">WHAT WE DO</a>
+        <a href="#community" class="hover:text-brand-orange transition-colors">COMMUNITY</a>
+        <a href="admin.html" class="text-neutral-600 hover:text-brand-orange transition-colors">ADMIN</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- DYNAMIC PHOTO LOADER SCRIPT (Ready for Admin Page Integration) -->
+  <script>
+    // Default photos if nothing has been uploaded via admin.html yet
+    const DEFAULT_GALLERY = [
+      {
+        title: "WEEKEND CQB SCRIMMAGE",
+        category: "TRAINING",
+        url: "https://images.unsplash.com/photo-1595590424283-b8f17842773f?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        title: "UAE 5V5 SPEEDSOFT CLASH",
+        category: "TOURNAMENT",
+        url: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80"
+      },
+      {
+        title: "OFFICIAL FIELD BRIEFING",
+        category: "MARSHALLING",
+        url: "https://images.unsplash.com/photo-1511882150382-421056c89033?auto=format&fit=crop&w=900&q=80"
+      }
+    ];
+
+    function loadSiteMedia() {
+      const savedData = JSON.parse(localStorage.getItem('lapress_site_data') || '{}');
+
+      // 1. Update Hero Image if set in Admin
+      if (savedData.heroImage) {
+        document.getElementById('hero-bg-image').src = savedData.heroImage;
+      }
+
+      // 2. Update "What We Do" Section Cards if set in Admin
+      if (savedData.sections) {
+        if (savedData.sections.training) document.getElementById('card-img-training').src = savedData.sections.training;
+        if (savedData.sections.tournament) document.getElementById('card-img-tournament').src = savedData.sections.tournament;
+        if (savedData.sections.marshalling) document.getElementById('card-img-marshalling').src = savedData.sections.marshalling;
+        if (savedData.sections.community) document.getElementById('card-img-community').src = savedData.sections.community;
+      }
+
+      // 3. Render Index Gallery Photos (Admin uploads or fallback defaults)
+      const photos = (savedData.photos && savedData.photos.length > 0) ? savedData.photos : DEFAULT_GALLERY;
+      const galleryContainer = document.getElementById('index-gallery-grid');
+      
+      galleryContainer.innerHTML = photos.slice(0, 6).map(photo => `
+        <div class="group relative bg-brand-panel border border-white/10 overflow-hidden">
+          <div class="aspect-[4/3] overflow-hidden">
+            <img src="${photo.url}" alt="${photo.title}" class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500">
+          </div>
+          <div class="p-4 flex items-center justify-between border-t border-white/10">
+            <div>
+              <span class="font-mono text-[10px] tracking-[0.2em] text-brand-orange uppercase block">${photo.category}</span>
+              <h3 class="font-display text-2xl uppercase tracking-wide text-white">${photo.title}</h3>
+            </div>
+          </div>
+        </div>
+      `).join('');
+    }
+
+    document.addEventListener('DOMContentLoaded', loadSiteMedia);
+  </script>
+</body>
+</html>
