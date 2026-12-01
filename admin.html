@@ -56,6 +56,7 @@
       text-decoration: none;
     }
 
+    .btn:disabled { opacity: 0.55; cursor: not-allowed; }
     .btn-primary { background-color: var(--orange); color: #000000; }
     .btn-primary:hover { background-color: var(--orange-hover); }
     .btn-accept { background-color: #16A34A; color: #FFFFFF; padding: 7px 14px; font-size: 10px; }
@@ -67,13 +68,27 @@
     .btn-danger { background-color: rgba(220, 38, 38, 0.18); color: #FCA5A5; border: 1px solid rgba(220, 38, 38, 0.4); padding: 7px 13px; font-size: 10px; }
     .btn-danger:hover { background-color: #DC2626; color: #FFFFFF; }
 
+    .link-btn {
+      background: none;
+      border: none;
+      color: var(--orange);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-decoration: underline;
+      cursor: pointer;
+      padding: 0;
+    }
+
+    .link-btn:hover { color: var(--orange-hover); }
+
     #login-screen { min-height: 100vh; display: flex; align-items: center; justify-content: center; padding: 24px; }
-    .login-card { width: 100%; max-width: 400px; background-color: var(--bg-panel); border: 1px solid rgba(255, 107, 0, 0.45); padding: 36px 28px; text-align: center; }
+    .login-card { width: 100%; max-width: 420px; background-color: var(--bg-panel); border: 1px solid rgba(255, 107, 0, 0.45); padding: 36px 28px; text-align: center; }
     .logo-box { display: inline-flex; align-items: baseline; gap: 6px; border: 1px solid rgba(255, 255, 255, 0.45); padding: 4px 10px; margin-bottom: 20px; }
     .logo-main { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: #FFFFFF; line-height: 1; }
     .logo-sub { font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: var(--orange); line-height: 1; }
 
-    input[type="password"], input[type="text"], select {
+    input[type="email"], input[type="password"], input[type="text"], select {
       width: 100%;
       background-color: var(--bg-input);
       border: 1px solid var(--border);
@@ -86,12 +101,14 @@
     }
 
     input:focus, select:focus { border-color: var(--orange); }
-    .error-msg { color: #F87171; font-family: var(--font-mono); font-size: 11px; margin-bottom: 14px; display: none; }
+    .error-msg { color: #F87171; font-family: var(--font-mono); font-size: 11px; margin-bottom: 14px; display: none; text-align: left; }
+    .success-msg { color: #4ADE80; font-family: var(--font-mono); font-size: 11px; margin-bottom: 14px; display: none; text-align: left; }
 
     #admin-dashboard { display: none; padding-bottom: 80px; }
     header { background-color: rgba(10, 10, 10, 0.94); border-bottom: 1px solid var(--border); position: sticky; top: 0; z-index: 40; }
     .container { max-width: 1200px; margin: 0 auto; padding: 0 24px; }
-    .nav-bar { height: 68px; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .nav-bar { min-height: 68px; padding: 10px 0; display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 12px; }
+    .user-pill { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); border: 1px solid var(--border); padding: 7px 12px; background-color: #151515; }
 
     .section-block { background-color: var(--bg-panel); border: 1px solid var(--border); padding: 28px; margin-top: 32px; }
     .block-header { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 12px; border-bottom: 1px solid var(--border); padding-bottom: 16px; margin-bottom: 24px; }
@@ -157,6 +174,9 @@
     .gal-edit-box input { padding: 8px 10px; font-size: 12px; margin-bottom: 10px; }
     .gal-actions { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-top: 10px; }
 
+    .password-grid { display: grid; grid-template-columns: repeat(3, 1fr) auto; gap: 12px; align-items: start; background-color: #161616; padding: 18px; border: 1px solid var(--border); }
+    .password-grid input { margin-bottom: 0; }
+
     #toast {
       position: fixed;
       bottom: 24px;
@@ -180,7 +200,7 @@
     @media (max-width: 960px) {
       .reg-subgrid, .hero-admin-grid { grid-template-columns: 1fr; }
       .ops-admin-grid { grid-template-columns: repeat(2, 1fr); }
-      .gallery-form { grid-template-columns: 1fr; }
+      .gallery-form, .password-grid { grid-template-columns: 1fr; }
       .gallery-admin-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -198,12 +218,34 @@
         <span class="logo-sub">ADMIN</span>
       </div>
       <h1 style="font-family:var(--font-display); font-size:38px; text-transform:uppercase; margin-bottom:6px;">RESTRICTED ACCESS</h1>
-      <p style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); margin-bottom:24px;">ENTER ADMIN PASSWORD TO APPROVE REGISTRATIONS & MANAGE MEDIA</p>
+      <p style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); margin-bottom:24px;">SIGN IN WITH YOUR REGISTERED FIREBASE ADMIN EMAIL</p>
 
+      <!-- SIGN IN FORM -->
       <form id="login-form">
-        <input type="password" id="admin-password" placeholder="Enter password..." required autofocus />
-        <div id="login-error" class="error-msg">INVALID PASSWORD. ACCESS DENIED.</div>
-        <button type="submit" class="btn btn-primary" style="width:100%;">UNLOCK PANEL →</button>
+        <input type="email" id="admin-email" placeholder="Admin email address..." required autofocus />
+        <input type="password" id="admin-password" placeholder="Enter password..." required />
+        <div id="login-error" class="error-msg"></div>
+        <div id="login-success" class="success-msg"></div>
+        <button type="submit" id="login-submit-btn" class="btn btn-primary" style="width:100%;">SIGN IN TO PANEL →</button>
+
+        <div style="margin-top:14px; text-align:right;">
+          <button type="button" class="link-btn" onclick="toggleResetView(true)">Forgot Password?</button>
+        </div>
+      </form>
+
+      <!-- FORGOT PASSWORD FORM -->
+      <form id="reset-form" style="display:none;">
+        <p style="font-family:var(--font-mono); font-size:11px; color:#D4D4D4; margin-bottom:14px; text-align:left;">
+          Enter your registered admin email. Firebase will send a password reset link to your inbox.
+        </p>
+        <input type="email" id="reset-email" placeholder="Registered email address..." required />
+        <div id="reset-error" class="error-msg"></div>
+        <div id="reset-success" class="success-msg"></div>
+        <button type="submit" id="reset-submit-btn" class="btn btn-primary" style="width:100%;">SEND RESET EMAIL →</button>
+
+        <div style="margin-top:14px; text-align:center;">
+          <button type="button" class="link-btn" onclick="toggleResetView(false)">← Back to Sign In</button>
+        </div>
       </form>
 
       <div style="margin-top:20px;">
@@ -220,9 +262,11 @@
           <span class="logo-sub">APPROVAL & MEDIA ADMIN</span>
         </div>
 
-        <div style="display:flex; align-items:center; gap:12px;">
+        <div style="display:flex; align-items:center; gap:10px; flex-wrap:wrap;">
+          <span id="logged-in-user" class="user-pill">USER: ...</span>
+          <a href="#account-security" class="btn btn-outline">CHANGE PASSWORD</a>
           <a href="index.html" target="_blank" class="btn btn-primary">VIEW LIVE INDEX ↗</a>
-          <button onclick="logout()" class="btn btn-outline">LOCK</button>
+          <button type="button" onclick="logout()" class="btn btn-outline">SIGN OUT</button>
         </div>
       </div>
     </header>
@@ -356,6 +400,26 @@
 
         <div id="admin-gallery-list" class="gallery-admin-grid"></div>
       </section>
+
+      <!-- CHANGE PASSWORD SECTION -->
+      <section id="account-security" class="section-block">
+        <div class="block-header">
+          <div>
+            <div class="block-tag">04 // ACCOUNT SECURITY</div>
+            <h2 class="block-title">CHANGE ADMIN PASSWORD</h2>
+          </div>
+          <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">MINIMUM 6 CHARACTERS • UPDATES YOUR FIREBASE LOGIN</span>
+        </div>
+
+        <form id="change-password-form" class="password-grid">
+          <input type="password" id="current-password" placeholder="Current password *" required />
+          <input type="password" id="new-password" placeholder="New password (min 6 chars) *" minlength="6" required />
+          <input type="password" id="confirm-new-password" placeholder="Confirm new password *" minlength="6" required />
+          <button type="submit" id="change-pass-btn" class="btn btn-primary" style="height:43px;">UPDATE PASSWORD</button>
+        </form>
+        <div id="change-pass-error" class="error-msg" style="margin-top:12px; margin-bottom:0;"></div>
+        <div id="change-pass-success" class="success-msg" style="margin-top:12px; margin-bottom:0;"></div>
+      </section>
     </main>
   </div>
 
@@ -364,6 +428,16 @@
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
+    import {
+      getAuth,
+      signInWithEmailAndPassword,
+      sendPasswordResetEmail,
+      updatePassword,
+      reauthenticateWithCredential,
+      EmailAuthProvider,
+      onAuthStateChanged,
+      signOut
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-auth.js";
     import {
       getDatabase, ref, update, remove, onValue
     } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
@@ -381,9 +455,9 @@
 
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (_) {}
+    const auth = getAuth(app);
     const db = getDatabase(app);
 
-    const ADMIN_PASS = "lapress2025";
     const DEFAULT_GALLERY = [
       { title: "WEEKEND CQB SCRIMMAGE", category: "TRAINING", url: "https://images.unsplash.com/photo-1595590424283-b8f17842773f?auto=format&fit=crop&w=900&q=80" },
       { title: "UAE 5V5 SPEEDSOFT CLASH", category: "TOURNAMENT", url: "https://images.unsplash.com/photo-1542751371-adc38448a05e?auto=format&fit=crop&w=900&q=80" },
@@ -397,33 +471,164 @@
     let currentRegFilter = 'ALL';
 
     const loginForm = document.getElementById('login-form');
+    const resetForm = document.getElementById('reset-form');
     const loginScreen = document.getElementById('login-screen');
     const dashboard = document.getElementById('admin-dashboard');
     const loginError = document.getElementById('login-error');
+    const loginSuccess = document.getElementById('login-success');
+    const resetError = document.getElementById('reset-error');
+    const resetSuccess = document.getElementById('reset-success');
 
-    if (sessionStorage.getItem('lapress_auth') === 'true') unlockDashboard();
+    function formatAuthError(code) {
+      switch (code) {
+        case 'auth/invalid-credential':
+        case 'auth/wrong-password':
+        case 'auth/user-not-found':
+          return 'Invalid email address or password. Only registered Firebase users can sign in.';
+        case 'auth/invalid-email':
+          return 'Please enter a valid email address.';
+        case 'auth/user-disabled':
+          return 'This user account has been disabled in Firebase.';
+        case 'auth/too-many-requests':
+          return 'Too many failed attempts. Please wait a moment and try again.';
+        case 'auth/weak-password':
+          return 'New password must be at least 6 characters long.';
+        case 'auth/requires-recent-login':
+          return 'Please verify your current password and try again.';
+        default:
+          return `Authentication error (${code || 'unknown'}).`;
+      }
+    }
 
-    loginForm.addEventListener('submit', function(e) {
-      e.preventDefault();
-      if (document.getElementById('admin-password').value === ADMIN_PASS) {
-        sessionStorage.setItem('lapress_auth', 'true');
-        loginError.style.display = 'none';
-        unlockDashboard();
+    window.toggleResetView = function(showReset) {
+      loginError.style.display = 'none';
+      loginSuccess.style.display = 'none';
+      resetError.style.display = 'none';
+      resetSuccess.style.display = 'none';
+
+      if (showReset) {
+        const typedEmail = document.getElementById('admin-email').value.trim();
+        if (typedEmail) document.getElementById('reset-email').value = typedEmail;
+        loginForm.style.display = 'none';
+        resetForm.style.display = 'block';
       } else {
-        loginError.style.display = 'block';
+        resetForm.style.display = 'none';
+        loginForm.style.display = 'block';
+      }
+    };
+
+    // Listen to Firebase Auth state (only registered Firebase users get past login)
+    onAuthStateChanged(auth, (user) => {
+      if (user) {
+        document.getElementById('logged-in-user').textContent = `USER: ${user.email}`;
+        loginScreen.style.display = 'none';
+        dashboard.style.display = 'block';
+        startListeners();
+        renderAdminData();
+      } else {
+        dashboard.style.display = 'none';
+        loginScreen.style.display = 'flex';
       }
     });
 
-    function unlockDashboard() {
-      loginScreen.style.display = 'none';
-      dashboard.style.display = 'block';
-      startListeners();
-      renderAdminData();
-    }
+    // Sign in with registered Firebase Email & Password
+    loginForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      loginError.style.display = 'none';
+      loginSuccess.style.display = 'none';
 
-    window.logout = function() {
-      sessionStorage.removeItem('lapress_auth');
-      location.reload();
+      const email = document.getElementById('admin-email').value.trim();
+      const password = document.getElementById('admin-password').value;
+      const btn = document.getElementById('login-submit-btn');
+
+      btn.disabled = true;
+      btn.textContent = 'VERIFYING...';
+
+      try {
+        await signInWithEmailAndPassword(auth, email, password);
+        loginForm.reset();
+      } catch (err) {
+        loginError.textContent = formatAuthError(err.code);
+        loginError.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'SIGN IN TO PANEL →';
+      }
+    });
+
+    // Forgot Password -> send reset link to registered email
+    resetForm.addEventListener('submit', async function(e) {
+      e.preventDefault();
+      resetError.style.display = 'none';
+      resetSuccess.style.display = 'none';
+
+      const email = document.getElementById('reset-email').value.trim();
+      const btn = document.getElementById('reset-submit-btn');
+
+      btn.disabled = true;
+      btn.textContent = 'SENDING...';
+
+      try {
+        await sendPasswordResetEmail(auth, email);
+        resetSuccess.textContent = `Password reset link sent to ${email}. Check your inbox (and spam folder).`;
+        resetSuccess.style.display = 'block';
+      } catch (err) {
+        resetError.textContent = formatAuthError(err.code);
+        resetError.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'SEND RESET EMAIL →';
+      }
+    });
+
+    // Change Password inside Admin Panel
+    document.getElementById('change-password-form').addEventListener('submit', async function(e) {
+      e.preventDefault();
+      const errBox = document.getElementById('change-pass-error');
+      const okBox = document.getElementById('change-pass-success');
+      errBox.style.display = 'none';
+      okBox.style.display = 'none';
+
+      const currentPass = document.getElementById('current-password').value;
+      const newPass = document.getElementById('new-password').value;
+      const confirmPass = document.getElementById('confirm-new-password').value;
+      const btn = document.getElementById('change-pass-btn');
+
+      if (newPass !== confirmPass) {
+        errBox.textContent = 'New password and confirmation do not match.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      const user = auth.currentUser;
+      if (!user || !user.email) {
+        errBox.textContent = 'No signed-in user session found. Please sign in again.';
+        errBox.style.display = 'block';
+        return;
+      }
+
+      btn.disabled = true;
+      btn.textContent = 'UPDATING...';
+
+      try {
+        const credential = EmailAuthProvider.credential(user.email, currentPass);
+        await reauthenticateWithCredential(user, credential);
+        await updatePassword(user, newPass);
+        this.reset();
+        okBox.textContent = 'Password updated successfully for ' + user.email + '.';
+        okBox.style.display = 'block';
+        showToast('ADMIN PASSWORD UPDATED');
+      } catch (err) {
+        errBox.textContent = formatAuthError(err.code);
+        errBox.style.display = 'block';
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'UPDATE PASSWORD';
+      }
+    });
+
+    window.logout = async function() {
+      await signOut(auth);
     };
 
     function showToast(msg = "SAVED & SYNCED TO REALTIME DB") {
