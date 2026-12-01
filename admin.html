@@ -359,14 +359,14 @@
     </main>
   </div>
 
-  <div id="toast">SAVED & SYNCED TO FIREBASE</div>
+  <div id="toast">SAVED & SYNCED TO REALTIME DB</div>
 
   <script type="module">
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
     import {
-      getFirestore, collection, doc, setDoc, updateDoc, deleteDoc, onSnapshot, query, orderBy
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+      getDatabase, ref, update, remove, onValue
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCmcAi7YwqlG0syV8GVUMBMd_JBzMxRqJ8",
@@ -381,7 +381,7 @@
 
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (_) {}
-    const db = getFirestore(app);
+    const db = getDatabase(app);
 
     const ADMIN_PASS = "lapress2025";
     const DEFAULT_GALLERY = [
@@ -426,7 +426,7 @@
       location.reload();
     };
 
-    function showToast(msg = "SAVED & SYNCED TO FIREBASE") {
+    function showToast(msg = "SAVED & SYNCED TO REALTIME DB") {
       const toast = document.getElementById('toast');
       toast.textContent = msg;
       toast.classList.add('show');
@@ -438,7 +438,7 @@
     }
 
     async function saveMediaDoc(toastMsg) {
-      await setDoc(doc(db, "siteMedia", "main"), mediaDoc, { merge: true });
+      await update(ref(db, "siteMedia/main"), mediaDoc);
       showToast(toastMsg);
     }
 
@@ -453,14 +453,14 @@
 
     window.setRegistrationStatus = async function(type, docId, newStatus) {
       const colName = type === 'team' ? 'teams' : 'players';
-      await updateDoc(doc(db, colName, docId), { status: newStatus });
+      await update(ref(db, `${colName}/${docId}`), { status: newStatus });
       showToast(`${type.toUpperCase()} ${newStatus === 'ACCEPTED' ? 'APPROVED' : 'ON HOLD'}`);
     };
 
     window.deleteRegistration = async function(type, docId) {
       if (!confirm(`Reject and permanently delete this ${type} registration?`)) return;
       const colName = type === 'team' ? 'teams' : 'players';
-      await deleteDoc(doc(db, colName, docId));
+      await remove(ref(db, `${colName}/${docId}`));
       showToast(`${type.toUpperCase()} DELETED`);
     };
 
@@ -496,7 +496,7 @@
         if (!mediaDoc.sections) mediaDoc.sections = {};
         mediaDoc.sections[targetKey] = compressedDataUrl;
       }
-      await saveMediaDoc("PHOTO SYNCED TO FIREBASE");
+      await saveMediaDoc("PHOTO SYNCED TO REALTIME DB");
     };
 
     window.updateFileLabel = function(input) {
@@ -539,7 +539,7 @@
       photos[index].title = titleInput.value.trim().toUpperCase() || "HIGHLIGHT";
       mediaDoc.photos = photos;
       editingIndex = null;
-      await saveMediaDoc("TEXT UPDATED IN FIREBASE");
+      await saveMediaDoc("TEXT UPDATED IN REALTIME DB");
     };
 
     window.deleteGalleryPhoto = async function(index) {
@@ -687,20 +687,26 @@
       if (listenersStarted) return;
       listenersStarted = true;
 
-      onSnapshot(doc(db, "siteMedia", "main"), (snap) => {
+      onValue(ref(db, "siteMedia/main"), (snap) => {
         if (snap.exists()) {
-          mediaDoc = { sections: {}, photos: DEFAULT_GALLERY.map(x => ({ ...x })), ...snap.data() };
+          mediaDoc = { sections: {}, photos: DEFAULT_GALLERY.map(x => ({ ...x })), ...snap.val() };
         }
         renderAdminData();
       });
 
-      onSnapshot(query(collection(db, "teams"), orderBy("sortTime", "desc")), (snap) => {
-        teamsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      onValue(ref(db, "teams"), (snap) => {
+        const raw = snap.exists() ? snap.val() : {};
+        teamsCache = Object.entries(raw)
+          .map(([id, val]) => ({ id, ...val }))
+          .sort((a, b) => (b.sortTime || 0) - (a.sortTime || 0));
         renderAdminData();
       });
 
-      onSnapshot(query(collection(db, "players"), orderBy("sortTime", "desc")), (snap) => {
-        playersCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+      onValue(ref(db, "players"), (snap) => {
+        const raw = snap.exists() ? snap.val() : {};
+        playersCache = Object.entries(raw)
+          .map(([id, val]) => ({ id, ...val }))
+          .sort((a, b) => (b.sortTime || 0) - (a.sortTime || 0));
         renderAdminData();
       });
     }
