@@ -347,17 +347,17 @@
             <div class="block-tag">01 // INDEX HEADER</div>
             <h2 class="block-title">HERO BACKGROUND PHOTO</h2>
           </div>
-          <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">RECOMMENDED: 1920x1080 LANDSCAPE</span>
+          <span style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted);">DEFAULT BANNER: BG.JPG</span>
         </div>
 
         <div class="hero-admin-grid">
-          <div id="admin-hero-frame" class="preview-frame">
-            <img id="admin-hero-preview" src="" alt="Hero Background">
+          <div id="admin-hero-frame" class="preview-frame has-image">
+            <img id="admin-hero-preview" src="BG.jpg" alt="Hero Background">
             <span class="media-empty-label">NO HERO PHOTO UPLOADED</span>
           </div>
           <div>
             <p style="font-size:14px; color:var(--text-muted); margin-bottom:18px;">
-              This image sits behind the <strong>LA PRESS SPEEDSOFT</strong> main headline at the top of <code>index.html</code>.
+              This image sits behind the <strong>LA PRESS SPEEDSOFT</strong> main headline at the top of <code>index.html</code> (defaults to <code>BG.jpg</code>).
             </p>
             <label class="file-label" for="upload-hero">+ UPLOAD NEW HERO PHOTO</label>
             <input type="file" id="upload-hero" accept="image/*" onchange="handleSingleUpload(event, 'hero')">
@@ -501,6 +501,7 @@
     const auth = getAuth(app);
     const db = getDatabase(app);
 
+    const DEFAULT_HERO_BANNER = "BG.jpg";
     let teamsCache = [];
     let playersCache = [];
     let mediaDoc = { heroImage: "", sections: {}, photos: [] };
@@ -891,7 +892,7 @@
             `;
           }).join('');
 
-      setAdminPreview('admin-hero-frame', 'admin-hero-preview', mediaDoc.heroImage || '');
+      setAdminPreview('admin-hero-frame', 'admin-hero-preview', mediaDoc.heroImage || DEFAULT_HERO_BANNER);
       const sections = mediaDoc.sections || {};
       setAdminPreview('admin-box-training', 'admin-prev-training', sections.training || '');
       setAdminPreview('admin-box-tournament', 'admin-prev-tournament', sections.tournament || '');
