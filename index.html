@@ -3,11 +3,11 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LA PRESS SPEEDSOFT | UAE's 1st Speedsoft Community</title>
+  <title>LA PRESS SPEEDSOFT | UAE's 1st Speedsoft Fil-Community</title>
 
   <meta property="og:type" content="website" />
   <meta property="og:url" content="https://donnroxas.github.io/" />
-  <meta property="og:title" content="LA PRESS SPEEDSOFT | UAE's 1st Speedsoft Community." />
+  <meta property="og:title" content="LA PRESS SPEEDSOFT | UAE's 1st Speedsoft Fil-Community" />
   <meta property="og:description" content="Growing and promoting Speedsoft in the UAE." />
   <meta property="og:image" content="https://donnroxas.github.io/BG.jpg" />
   <meta name="twitter:card" content="summary_large_image" />
@@ -424,7 +424,7 @@
           <span class="white">LA PRESS</span>
           <span class="orange">SPEEDSOFT</span>
         </h1>
-        <p class="hero-desc">UAE's 1st Speedsoft Community. Growing and promoting Speedsoft in the UAE.</p>
+        <p class="hero-desc">UAE's 1st Speedsoft Fil-Community. Growing and promoting Speedsoft in the UAE.</p>
         <div class="hero-actions">
           <button type="button" onclick="openTeamModal()" class="btn-chamfer btn-primary"><span>REGISTER A TEAM</span><span>→</span></button>
           <button type="button" onclick="openPlayerModal()" class="btn-chamfer btn-outline"><span>REGISTER AS A PLAYER</span><span>→</span></button>
@@ -783,18 +783,17 @@
 
     function renderCommunityTeams() {
       const acceptedTeams = teamsCache.filter(t => t.status === 'ACCEPTED');
-      const visibleTeams = acceptedTeams.length > 0 ? acceptedTeams : teamsCache;
       const grid = document.getElementById('community-teams-grid');
       const countLabel = document.getElementById('community-teams-count');
 
-      if (visibleTeams.length === 0) {
-        countLabel.textContent = "0 TEAMS";
-        grid.innerHTML = `<p style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted); grid-column:1/-1;">NO TEAMS LISTED YET. CLICK "REGISTER A TEAM" TO SUBMIT YOUR SQUAD.</p>`;
+      if (acceptedTeams.length === 0) {
+        countLabel.textContent = "0 APPROVED TEAMS";
+        grid.innerHTML = `<p style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted); grid-column:1/-1;">NO APPROVED TEAMS YET. NEW REGISTRATIONS APPEAR HERE AFTER ADMIN APPROVAL.</p>`;
         return;
       }
 
-      countLabel.textContent = `${visibleTeams.length} ${visibleTeams.length === 1 ? 'TEAM' : 'TEAMS'} • CLICK TO VIEW MEMBERS`;
-      grid.innerHTML = visibleTeams.map((team, idx) => {
+      countLabel.textContent = `${acceptedTeams.length} APPROVED ${acceptedTeams.length === 1 ? 'TEAM' : 'TEAMS'} • CLICK TO VIEW MEMBERS`;
+      grid.innerHTML = acceptedTeams.map((team, idx) => {
         const teamMembers = playersCache.filter(
           p => (p.team || '').toLowerCase() === (team.name || '').toLowerCase() && p.status === 'ACCEPTED'
         );
@@ -810,10 +809,9 @@
       }).join('');
     }
 
-    window.openTeamRosterModal = function(visibleIndex) {
+    window.openTeamRosterModal = function(acceptedIndex) {
       const acceptedTeams = teamsCache.filter(t => t.status === 'ACCEPTED');
-      const visibleTeams = acceptedTeams.length > 0 ? acceptedTeams : teamsCache;
-      const team = visibleTeams[visibleIndex];
+      const team = acceptedTeams[acceptedIndex];
       if (!team) return;
 
       const logoEl = document.getElementById('roster-team-logo');
@@ -847,7 +845,6 @@
     function populateTeamDropdown() {
       const selectEl = document.getElementById('player-team-select');
       const acceptedTeams = teamsCache.filter(t => t.status === 'ACCEPTED');
-      const availableTeams = acceptedTeams.length > 0 ? acceptedTeams : teamsCache;
 
       selectEl.innerHTML = '<option value="">-- Select Team --</option>';
       const loneWolfOpt = document.createElement('option');
@@ -855,10 +852,10 @@
       loneWolfOpt.textContent = "No team, register as a Lone Wolf";
       selectEl.appendChild(loneWolfOpt);
 
-      availableTeams.forEach(team => {
+      acceptedTeams.forEach(team => {
         const opt = document.createElement('option');
         opt.value = team.name;
-        opt.textContent = team.status === 'ACCEPTED' ? team.name : `${team.name} (Pending Approval)`;
+        opt.textContent = team.name;
         selectEl.appendChild(opt);
       });
     }
