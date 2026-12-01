@@ -484,7 +484,7 @@
           <p class="section-tag">// FIELD MEDIA</p>
           <h2 class="section-title">LATEST ACTION</h2>
         </div>
-        <span class="section-tag" style="color: #A3A3A3;">SYNCED VIA FIREBASE</span>
+        <span class="section-tag" style="color: #A3A3A3;">SYNCED VIA REALTIME DB</span>
       </div>
       <div id="index-gallery-grid" class="gallery-grid"></div>
     </div>
@@ -677,8 +677,8 @@
     import { initializeApp } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-app.js";
     import { getAnalytics } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-analytics.js";
     import {
-      getFirestore, collection, doc, addDoc, onSnapshot, query, orderBy
-    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-firestore.js";
+      getDatabase, ref, push, set, onValue
+    } from "https://www.gstatic.com/firebasejs/13.4.0/firebase-database.js";
 
     const firebaseConfig = {
       apiKey: "AIzaSyCmcAi7YwqlG0syV8GVUMBMd_JBzMxRqJ8",
@@ -693,7 +693,7 @@
 
     const app = initializeApp(firebaseConfig);
     try { getAnalytics(app); } catch (_) {}
-    const db = getFirestore(app);
+    const db = getDatabase(app);
 
     const DEFAULT_GALLERY = [
       { title: "WEEKEND CQB SCRIMMAGE", category: "TRAINING", url: "https://images.unsplash.com/photo-1595590424283-b8f17842773f?auto=format&fit=crop&w=900&q=80" },
@@ -847,7 +847,8 @@
       e.preventDefault();
       if (!uploadedTeamLogoData) return alert("Please upload a team logo.");
       try {
-        await addDoc(collection(db, "teams"), {
+        const newRef = push(ref(db, "teams"));
+        await set(newRef, {
           name: document.getElementById('team-name').value.trim().toUpperCase(),
           logo: uploadedTeamLogoData,
           leaderName: document.getElementById('team-leader-name').value.trim(),
@@ -863,7 +864,7 @@
         document.getElementById('team-logo-preview').style.display = 'none';
         document.getElementById('team-logo-label').textContent = "+ CHOOSE TEAM LOGO IMAGE";
         closeModal('team-modal');
-        alert("Team registration submitted to Firebase! Status: ON HOLD until approved in Admin.");
+        alert("Team registration submitted to Realtime Database! Status: ON HOLD until approved in Admin.");
       } catch (err) {
         alert("Failed to save team: " + err.message);
       }
@@ -873,7 +874,8 @@
       e.preventDefault();
       if (!uploadedPlayerPhotoData) return alert("Please upload a player photo.");
       try {
-        await addDoc(collection(db, "players"), {
+        const newRef = push(ref(db, "players"));
+        await set(newRef, {
           name: document.getElementById('player-name').value.trim(),
           callsign: document.getElementById('player-callsign').value.trim().toUpperCase(),
           photo: uploadedPlayerPhotoData,
@@ -888,14 +890,14 @@
         document.getElementById('player-photo-preview').style.display = 'none';
         document.getElementById('player-photo-label').textContent = "+ CHOOSE PLAYER PHOTO";
         closeModal('player-modal');
-        alert("Player registration submitted to Firebase! Status: ON HOLD until approved in Admin.");
+        alert("Player registration submitted to Realtime Database! Status: ON HOLD until approved in Admin.");
       } catch (err) {
         alert("Failed to save player: " + err.message);
       }
     });
 
-    onSnapshot(doc(db, "siteMedia", "main"), (snap) => {
-      const data = snap.exists() ? snap.data() : {};
+    onValue(ref(db, "siteMedia/main"), (snap) => {
+      const data = snap.exists() ? snap.val() : {};
       if (data.heroImage) document.getElementById('hero-bg-image').src = data.heroImage;
       if (data.sections) {
         if (data.sections.training) document.getElementById('card-img-training').src = data.sections.training;
@@ -906,13 +908,19 @@
       renderGallery(data.photos);
     });
 
-    onSnapshot(query(collection(db, "teams"), orderBy("sortTime", "desc")), (snap) => {
-      teamsCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    onValue(ref(db, "teams"), (snap) => {
+      const raw = snap.exists() ? snap.val() : {};
+      teamsCache = Object.entries(raw)
+        .map(([id, val]) => ({ id, ...val }))
+        .sort((a, b) => (b.sortTime || 0) - (a.sortTime || 0));
       renderCommunityTeams();
     });
 
-    onSnapshot(query(collection(db, "players"), orderBy("sortTime", "desc")), (snap) => {
-      playersCache = snap.docs.map(d => ({ id: d.id, ...d.data() }));
+    onValue(ref(db, "players"), (snap) => {
+      const raw = snap.exists() ? snap.val() : {};
+      playersCache = Object.entries(raw)
+        .map(([id, val]) => ({ id, ...val }))
+        .sort((a, b) => (b.sortTime || 0) - (a.sortTime || 0));
       renderCommunityTeams();
     });
 
