@@ -88,7 +88,7 @@
     .logo-main { font-family: var(--font-display); font-size: 24px; font-weight: 700; color: #FFFFFF; line-height: 1; }
     .logo-sub { font-family: var(--font-display); font-size: 12px; font-weight: 600; letter-spacing: 0.14em; color: var(--orange); line-height: 1; }
 
-    input[type="email"], input[type="password"], input[type="text"], select {
+    input[type="email"], input[type="password"], input[type="text"], input[type="tel"], select {
       width: 100%;
       background-color: var(--bg-input);
       border: 1px solid var(--border);
@@ -135,6 +135,44 @@
     .reg-details { font-family: var(--font-mono); font-size: 11px; color: var(--text-muted); line-height: 1.7; border-top: 1px solid var(--border); padding-top: 10px; margin-bottom: 12px; }
     .reg-details strong { color: #E5E5E5; }
     .reg-actions { display: flex; flex-wrap: wrap; gap: 8px; }
+
+    .team-edit-box {
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+      background-color: #121212;
+      padding: 14px;
+      border: 1px solid rgba(255, 107, 0, 0.35);
+    }
+    .team-edit-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    .team-edit-box label {
+      display: block;
+      font-family: var(--font-mono);
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+      margin-bottom: 4px;
+    }
+    .team-edit-box input {
+      padding: 8px 10px;
+      font-size: 12px;
+      margin-bottom: 10px;
+    }
+    .team-logo-edit-row {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      margin-bottom: 12px;
+    }
+    .team-logo-edit-preview {
+      width: 48px;
+      height: 48px;
+      object-fit: cover;
+      border: 1px solid var(--border);
+      background-color: #0D0D0D;
+      flex-shrink: 0;
+    }
 
     .hero-admin-grid { display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: center; }
     .preview-frame {
@@ -230,7 +268,7 @@
     @media (max-width: 960px) {
       .reg-subgrid, .hero-admin-grid { grid-template-columns: 1fr; }
       .ops-admin-grid { grid-template-columns: repeat(2, 1fr); }
-      .gallery-form, .password-grid { grid-template-columns: 1fr; }
+      .gallery-form, .password-grid, .team-edit-grid { grid-template-columns: 1fr; }
       .gallery-admin-grid { grid-template-columns: repeat(2, 1fr); }
     }
 
@@ -250,7 +288,6 @@
       <h1 style="font-family:var(--font-display); font-size:38px; text-transform:uppercase; margin-bottom:6px;">RESTRICTED ACCESS</h1>
       <p style="font-family:var(--font-mono); font-size:11px; color:var(--text-muted); margin-bottom:24px;">SIGN IN WITH YOUR REGISTERED FIREBASE ADMIN EMAIL</p>
 
-      <!-- SIGN IN FORM -->
       <form id="login-form">
         <input type="email" id="admin-email" placeholder="Username (Email)..." required autofocus />
         <input type="password" id="admin-password" placeholder="Enter password..." required />
@@ -263,7 +300,6 @@
         </div>
       </form>
 
-      <!-- FORGOT PASSWORD FORM -->
       <form id="reset-form" style="display:none;">
         <p style="font-family:var(--font-mono); font-size:11px; color:#D4D4D4; margin-bottom:14px; text-align:left;">
           Enter your registered email. Firebase will send a password reset link to your inbox.
@@ -444,7 +480,6 @@
         <div id="admin-gallery-list" class="gallery-admin-grid"></div>
       </section>
 
-      <!-- CHANGE PASSWORD SECTION -->
       <section id="account-security" class="section-block">
         <div class="block-header">
           <div>
@@ -506,6 +541,8 @@
     let playersCache = [];
     let mediaDoc = { heroImage: "", sections: {}, photos: [] };
     let editingIndex = null;
+    let editingTeamId = null;
+    let editingTeamLogoDraft = "";
     let currentRegFilter = 'ALL';
 
     const loginForm = document.getElementById('login-form');
@@ -705,6 +742,10 @@
 
     window.setRegistrationStatus = async function(type, docId, newStatus) {
       const colName = type === 'team' ? 'teams' : 'players';
+      if (type === 'team' && newStatus !== 'ACCEPTED' && editingTeamId === docId) {
+        editingTeamId = null;
+        editingTeamLogoDraft = "";
+      }
       await update(ref(db, `${colName}/${docId}`), { status: newStatus });
       showToast(`${type.toUpperCase()} ${newStatus === 'ACCEPTED' ? 'APPROVED' : 'ON HOLD'}`);
     };
@@ -712,8 +753,66 @@
     window.deleteRegistration = async function(type, docId) {
       if (!confirm(`Reject and permanently delete this ${type} registration?`)) return;
       const colName = type === 'team' ? 'teams' : 'players';
+      if (type === 'team' && editingTeamId === docId) {
+        editingTeamId = null;
+        editingTeamLogoDraft = "";
+      }
       await remove(ref(db, `${colName}/${docId}`));
       showToast(`${type.toUpperCase()} DELETED`);
+    };
+
+    window.startEditTeam = function(teamId) {
+      const team = teamsCache.find(t => t.id === teamId);
+      if (!team || team.status !== 'ACCEPTED') return;
+      editingTeamId = teamId;
+      editingTeamLogoDraft = team.logo || "";
+      renderAdminData();
+    };
+
+    window.cancelEditTeam = function() {
+      editingTeamId = null;
+      editingTeamLogoDraft = "";
+      renderAdminData();
+    };
+
+    window.handleEditTeamLogo = async function(input, teamId) {
+      const file = input.files && input.files[0];
+      if (!file || editingTeamId !== teamId) return;
+      const compressed = await compressImage(file, 500, 0.78);
+      editingTeamLogoDraft = compressed;
+      const preview = document.getElementById(`edit-team-logo-prev-${teamId}`);
+      if (preview) preview.src = compressed;
+      const label = document.getElementById(`edit-team-logo-label-${teamId}`);
+      if (label) label.textContent = "✓ " + file.name.slice(0, 18);
+    };
+
+    window.saveTeamDetails = async function(teamId) {
+      const team = teamsCache.find(t => t.id === teamId);
+      if (!team) return;
+
+      const nameVal = (document.getElementById(`edit-team-name-${teamId}`)?.value || '').trim().toUpperCase();
+      const leaderNameVal = (document.getElementById(`edit-team-leader-name-${teamId}`)?.value || '').trim();
+      const leaderPhoneVal = (document.getElementById(`edit-team-leader-phone-${teamId}`)?.value || '').trim();
+      const asstNameVal = (document.getElementById(`edit-team-asst-name-${teamId}`)?.value || '').trim();
+      const asstPhoneVal = (document.getElementById(`edit-team-asst-phone-${teamId}`)?.value || '').trim();
+
+      if (!nameVal || !leaderNameVal || !leaderPhoneVal || !asstNameVal || !asstPhoneVal) {
+        return alert("Please fill out all required team and leader fields.");
+      }
+
+      const updatedPayload = {
+        name: nameVal,
+        logo: editingTeamLogoDraft || team.logo || "",
+        leaderName: leaderNameVal,
+        leaderPhone: leaderPhoneVal,
+        asstLeaderName: asstNameVal,
+        asstLeaderPhone: asstPhoneVal
+      };
+
+      await update(ref(db, `teams/${teamId}`), updatedPayload);
+      editingTeamId = null;
+      editingTeamLogoDraft = "";
+      showToast("APPROVED TEAM DETAILS UPDATED");
     };
 
     function compressImage(file, maxWidth, quality = 0.78) {
@@ -824,10 +923,13 @@
         ? `<p style="font-family:var(--font-mono); font-size:12px; color:var(--text-muted); padding:16px; border:1px dashed var(--border);">NO MATCHING TEAM REGISTRATIONS.</p>`
         : filteredTeams.map(team => {
             const isAccepted = team.status === 'ACCEPTED';
+            const isEditingTeam = isAccepted && (editingTeamId === team.id);
+            const activeLogoSrc = isEditingTeam ? (editingTeamLogoDraft || team.logo || '') : (team.logo || '');
+
             return `
               <div class="reg-card ${isAccepted ? 'is-accepted' : 'is-hold'}">
                 <div class="reg-card-top">
-                  <img src="${team.logo}" alt="${escapeAttr(team.name)}" class="reg-avatar">
+                  <img src="${activeLogoSrc}" alt="${escapeAttr(team.name)}" class="reg-avatar">
                   <div style="flex:1;">
                     <span class="status-badge ${isAccepted ? 'status-accepted' : 'status-hold'}">${isAccepted ? '✓ APPROVED' : '⏳ ON HOLD'}</span>
                     <div style="font-family:var(--font-display); font-size:28px; line-height:1.1; margin-top:4px;">${escapeAttr(team.name)}</div>
@@ -841,10 +943,55 @@
                 <div class="reg-actions">
                   ${!isAccepted
                     ? `<button type="button" onclick="setRegistrationStatus('team', '${team.id}', 'ACCEPTED')" class="btn btn-accept">✓ APPROVE TEAM</button>`
-                    : `<button type="button" onclick="setRegistrationStatus('team', '${team.id}', 'ON_HOLD')" class="btn btn-outline" style="padding:6px 11px; font-size:10px;">PUT ON HOLD</button>`
+                    : `
+                      <button type="button" onclick="startEditTeam('${team.id}')" class="btn btn-edit">EDIT TEAM</button>
+                      <button type="button" onclick="setRegistrationStatus('team', '${team.id}', 'ON_HOLD')" class="btn btn-outline" style="padding:6px 11px; font-size:10px;">PUT ON HOLD</button>
+                    `
                   }
                   <button type="button" onclick="deleteRegistration('team', '${team.id}')" class="btn btn-danger">REJECT / DELETE</button>
                 </div>
+
+                ${isEditingTeam ? `
+                  <div class="team-edit-box">
+                    <div class="block-tag" style="margin-bottom:10px;">EDIT APPROVED TEAM DETAILS</div>
+                    <label for="edit-team-name-${team.id}">TEAM NAME *</label>
+                    <input type="text" id="edit-team-name-${team.id}" value="${escapeAttr(team.name)}" required />
+
+                    <label>TEAM LOGO</label>
+                    <div class="team-logo-edit-row">
+                      <img id="edit-team-logo-prev-${team.id}" src="${escapeAttr(editingTeamLogoDraft || team.logo || '')}" alt="Logo Preview" class="team-logo-edit-preview">
+                      <label class="file-label" for="edit-team-logo-file-${team.id}" id="edit-team-logo-label-${team.id}" style="flex:1; padding:9px;">REPLACE LOGO IMAGE</label>
+                      <input type="file" id="edit-team-logo-file-${team.id}" accept="image/*" onchange="handleEditTeamLogo(this, '${team.id}')">
+                    </div>
+
+                    <div class="team-edit-grid">
+                      <div>
+                        <label for="edit-team-leader-name-${team.id}">TEAM LEADER NAME *</label>
+                        <input type="text" id="edit-team-leader-name-${team.id}" value="${escapeAttr(team.leaderName)}" required />
+                      </div>
+                      <div>
+                        <label for="edit-team-leader-phone-${team.id}">TEAM LEADER CONTACT # *</label>
+                        <input type="tel" id="edit-team-leader-phone-${team.id}" value="${escapeAttr(team.leaderPhone)}" required />
+                      </div>
+                    </div>
+
+                    <div class="team-edit-grid">
+                      <div>
+                        <label for="edit-team-asst-name-${team.id}">ASSISTANT LEADER NAME *</label>
+                        <input type="text" id="edit-team-asst-name-${team.id}" value="${escapeAttr(team.asstLeaderName)}" required />
+                      </div>
+                      <div>
+                        <label for="edit-team-asst-phone-${team.id}">ASSISTANT LEADER CONTACT # *</label>
+                        <input type="tel" id="edit-team-asst-phone-${team.id}" value="${escapeAttr(team.asstLeaderPhone)}" required />
+                      </div>
+                    </div>
+
+                    <div class="reg-actions" style="margin-top:4px;">
+                      <button type="button" onclick="saveTeamDetails('${team.id}')" class="btn btn-primary" style="padding:7px 14px; font-size:10px;">SAVE CHANGES</button>
+                      <button type="button" onclick="cancelEditTeam()" class="btn btn-outline" style="padding:7px 14px; font-size:10px;">CANCEL</button>
+                    </div>
+                  </div>
+                ` : ''}
               </div>
             `;
           }).join('');
