@@ -5,6 +5,14 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>LA PRESS SPEEDSOFT | UAE's 1st Speedsoft Fil-Community</title>
 
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://donnroxas.github.io/" />
+  <meta property="og:title" content="LA PRESS SPEEDSOFT | UAE's 1st Speedsoft Fil-Community" />
+  <meta property="og:description" content="Growing and promoting Speedsoft in the UAE." />
+  <meta property="og:image" content="https://donnroxas.github.io/BG.jpg" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:image" content="https://donnroxas.github.io/BG.jpg" />
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@400;500;600;700&family=Teko:wght@600;700&display=swap" rel="stylesheet">
@@ -99,21 +107,19 @@
     .nav-links a:hover { color: var(--orange); }
 
     .hero { position: relative; min-height: 78vh; display: flex; align-items: center; overflow: hidden; }
-    .hero-bg { position: absolute; inset: 0; z-index: 0; background-color: #121212; }
+    .hero-bg { position: absolute; inset: 0; z-index: 0; background-color: #090909; }
     .hero-bg img {
       width: 100%;
       height: 100%;
       object-fit: cover;
-      filter: contrast(1.1) brightness(0.85);
-      opacity: 0;
-      transition: opacity 0.25s ease;
+      filter: contrast(1.08) brightness(0.88);
     }
     .hero-overlay {
       position: absolute;
       inset: 0;
       background:
-        linear-gradient(90deg, rgba(9,9,9,0.96) 0%, rgba(9,9,9,0.82) 40%, rgba(9,9,9,0.35) 75%, rgba(9,9,9,0.7) 100%),
-        linear-gradient(180deg, rgba(9,9,9,0.6) 0%, rgba(9,9,9,0.1) 50%, rgba(9,9,9,0.96) 100%);
+        linear-gradient(90deg, rgba(9,9,9,0.92) 0%, rgba(9,9,9,0.72) 42%, rgba(9,9,9,0.25) 75%, rgba(9,9,9,0.65) 100%),
+        linear-gradient(180deg, rgba(9,9,9,0.55) 0%, rgba(9,9,9,0.1) 50%, rgba(9,9,9,0.95) 100%);
     }
 
     .hero-content { position: relative; z-index: 10; padding: 80px 24px; width: 100%; }
@@ -403,7 +409,7 @@
 
   <section class="hero">
     <div class="hero-bg">
-      <img id="hero-bg-image" src="" alt="LA Press Speedsoft Action" />
+      <img id="hero-bg-image" src="BG.jpg" alt="LA Press Speedsoft Banner" />
       <div class="hero-overlay"></div>
     </div>
 
@@ -732,6 +738,7 @@
     try { getAnalytics(app); } catch (_) {}
     const db = getDatabase(app);
 
+    const DEFAULT_HERO_BANNER = "BG.jpg";
     let teamsCache = [];
     let playersCache = [];
     let uploadedTeamLogoData = "";
@@ -950,14 +957,7 @@
     onValue(ref(db, "siteMedia/main"), (snap) => {
       const data = snap.exists() ? snap.val() : {};
       const heroImg = document.getElementById('hero-bg-image');
-
-      if (data.heroImage) {
-        heroImg.src = data.heroImage;
-        heroImg.style.opacity = '1';
-      } else {
-        heroImg.removeAttribute('src');
-        heroImg.style.opacity = '0';
-      }
+      heroImg.src = data.heroImage || DEFAULT_HERO_BANNER;
 
       const sections = data.sections || {};
       setSectionCardImage('training', sections.training || '');
